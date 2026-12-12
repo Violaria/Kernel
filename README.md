@@ -1,5 +1,5 @@
-# Armillary Runtime
+# Armillary Kernel
 
-Shared Rust runtime for Armillary sessions, model calls, tools, storage and workflows.
+Portable execution policies and tool dispatch for Armillary.
 
 This repository contains a selected source snapshot. Its matching components are pinned in the [integration repository](https://github.com/Violaria/Armillary).

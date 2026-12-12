@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export a pinned Runtime snapshot sharing the consumer's Protocol artifact."""
+"""Export a pinned Kernel snapshot sharing the consumer's Protocol artifact."""
 
 import argparse
 import hashlib
@@ -13,20 +13,20 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('vendor', type=Path)
 args = parser.parse_args()
 if subprocess.check_output(['git', 'status', '--porcelain'], cwd=root).strip():
-    raise SystemExit('Commit Runtime before exporting a release')
+    raise SystemExit('Commit Kernel before exporting a release')
 revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
 protocol = json.loads((root / 'vendor/armillaryProtocolRust/provenance.json').read_text())
 consumer = json.loads((args.vendor / 'armillaryProtocolRust/provenance.json').read_text())
 if protocol['revision'] != consumer['revision']:
-    raise SystemExit('Consumer and Runtime must use the same Protocol revision')
-target = args.vendor / 'armillaryRuntime'
+    raise SystemExit('Consumer and Kernel must use the same Protocol revision')
+target = args.vendor / 'armillaryKernel'
 if target.exists():
     shutil.rmtree(target)
 target.mkdir(parents=True)
 source_files = {}
 for name in subprocess.check_output(['git', 'ls-files', '-z'], cwd=root).decode().split('\0'):
     if not name or not (
-        name.startswith(('crates/', 'workers/', 'fixtures/'))
+        name.startswith('src/')
         or name in {'Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', 'LICENSE.md', 'README.md', 'provenance.json'}
     ):
         continue
@@ -52,7 +52,7 @@ files = {
 (target / 'provenance.json').write_text(
     json.dumps(
         {
-            'repository': 'Armillary Runtime',
+            'repository': 'Armillary Kernel',
             'revision': revision,
             'protocolRevision': protocol['revision'],
             'protocolVersion': protocol['protocolVersion'],
@@ -64,4 +64,4 @@ files = {
     )
     + '\n'
 )
-print(f'Exported Runtime {revision} to {target}')
+print(f'Exported Kernel {revision} to {target}')
