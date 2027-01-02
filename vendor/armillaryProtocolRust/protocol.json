@@ -28227,7 +28227,8 @@
         "Key": {
           "type": "string",
           "enum": [
-            "Back"
+            "Back",
+            "Home"
           ]
         },
         "Locate": {
@@ -29040,7 +29041,8 @@
         "Key": {
           "type": "string",
           "enum": [
-            "Back"
+            "Back",
+            "Home"
           ]
         }
       },
